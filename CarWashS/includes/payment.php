@@ -81,6 +81,23 @@ if (!$booking) {
               <div class="notice" style="margin-top:8px;padding:0.8rem;border-left:4px solid var(--success);background:rgba(34,197,94,0.04);">
                 <strong>Status:</strong> <span style="font-weight:800;color:var(--success);">Paid</span>
               </div>
+
+              <!-- Show the tender amount and change -->
+              <?php
+              $payment = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM payments WHERE booking_id=". intval($booking_id) ." ORDER BY payment_id DESC LIMIT 1"));
+              if ($payment) {
+                echo '<p style="margin-top:12px;"><strong>Amount Paid:</strong> $'. number_format($payment['amount'], 2) .'</p>';
+                if ($payment['method'] === 'cash') {
+                  // additionally show change given for cash payments
+                  // there is no $payment['change'] column in the payments table, but we can calculate it from the amount and booking price
+
+                  $change = $payment['amount'] - $booking['price'];
+                  if ($change > 0) {
+                    echo '<p><strong>Change Given:</strong> $'. number_format($change, 2) .'</p>';
+                  }
+                }
+              }
+                ?>
               <p class="muted" style="margin-top:12px">This booking has already been paid. No further payment actions are available.</p>
             <?php else: ?>
               <form method="post" action="insert_payment.php">
@@ -95,6 +112,9 @@ if (!$booking) {
                   <option value="card">Card</option>
                   <option value="check">Check</option>
                 </select>
+
+                <label>Change</label>
+                <input type="number" name="change" step="0.01" placeholder="Enter change amount" readonly style="width:100%;">
 
                 <div class="form-actions">
                   <button class="btn primary" type="submit">Complete Payment</button>
@@ -119,6 +139,24 @@ if (!$booking) {
         else { span.textContent = ''; info.style.display = 'none'; }
       }
       if (pm) { pm.addEventListener('change', update); update(); }
+
+      //create the logic for calculating change if payment method is cash
+      const amountInput = document.querySelector('input[name="amount"]');
+      const changeInput = document.querySelector('input[name="change"]');
+      function calculateChange(){
+        const amount = parseFloat(amountInput.value) || 0;
+        const price = <?php echo json_encode($booking['price']); ?>;
+        if (amount >= price) {
+          changeInput.value = (amount - price).toFixed(2);
+        } else {
+          changeInput.value = '';
+        }
+      }
+      if (amountInput) {
+        amountInput.addEventListener('input', calculateChange);
+        calculateChange();
+      }
+
     })();
   </script>
 </body>

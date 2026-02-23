@@ -180,7 +180,16 @@ if (isset($_GET['error'])) {
                   <td style="padding:8px;border-bottom:1px solid var(--border)">
                     <form action="payment.php" method="get" style="display:inline;margin:0">
                       <input type="hidden" name="booking_id" value="<?php echo intval($b['booking_id']); ?>">
-                      <button class="btn primary" type="submit">Receipt</button>
+                      <?php
+                      // Only show "Proceed to Payment" if booking is not already paid or cancelled
+                      if ($status === 'paid') {
+                        echo '<button class="btn primary" type="submit">View Receipt</button>';
+                      }
+                         else {
+                        echo '<button class="btn primary" type="submit">Proceed to Payment</button>';
+                      }
+                      ?>
+                      
                     </form>
                   </td>
                 </tr>
