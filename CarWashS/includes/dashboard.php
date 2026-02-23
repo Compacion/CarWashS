@@ -1,5 +1,12 @@
 <?php
 // Dashboard - Main landing page for Car Wash System
+// Ensure session is started and user is authenticated
+session_start();
+if (!isset($_SESSION['username'])) {
+    header('Location: login.php');
+    exit;
+}
+
 include 'db_connect.php';
 
 // Get statistics
@@ -53,7 +60,7 @@ if ($res && mysqli_num_rows($res) > 0) {
         <!-- Dashboard Header -->
         <div class="dashboard-header">
             <div class="header-content">
-                <h1>Welcome, Admin!</h1>
+                <h1>Welcome, <?php echo strtoupper($_SESSION['username']); ?>!</h1>
                 <p class="header-subtitle">Welcome to The Crew Car Wash Management System</p>
             </div>
             <div class="header-actions">

@@ -1,4 +1,10 @@
 <?php
+session_start();
+if (!isset($_SESSION['username'])) {
+  header('Location: login.php');
+  exit;
+}
+
 include('db_connect.php');
 
 $client_id = isset($_GET['client_id']) ? intval($_GET['client_id']) : 0;
@@ -174,7 +180,7 @@ if (isset($_GET['error'])) {
                   <td style="padding:8px;border-bottom:1px solid var(--border)">
                     <form action="payment.php" method="get" style="display:inline;margin:0">
                       <input type="hidden" name="booking_id" value="<?php echo intval($b['booking_id']); ?>">
-                      <button class="btn primary" type="submit">Payment</button>
+                      <button class="btn primary" type="submit">Receipt</button>
                     </form>
                   </td>
                 </tr>

@@ -298,7 +298,7 @@
     <div class="container">
         <div class="login-card">
             <div class="header">
-                <div class="logo-text">CarWashS</div>
+                <div class="logo-text">The Crew Car Wash</div>
                 <div class="subtitle">Admin Portal</div>
             </div>
 
@@ -315,7 +315,6 @@
 
                 <div class="button-wrapper">
                     <input type="submit" name="submit_login" value="Login">
-                    <input type="button" value="Create New Admin Account" onclick="window.location.href='register.php'">
                 </div>
             </form>
 

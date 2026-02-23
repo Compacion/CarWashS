@@ -1,4 +1,10 @@
 <?php
+session_start();
+if (!isset($_SESSION['username'])) {
+    header('Location: login.php');
+    exit;
+}
+
 include('db_connect.php');
 // only accept POST for booking creation — otherwise return to the booking screen
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: book_service.php'); exit; }

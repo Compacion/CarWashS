@@ -1,5 +1,10 @@
 <?php
 // Services records page
+session_start();
+if (!isset($_SESSION['username'])) {
+  header('Location: login.php');
+  exit;
+}
 include 'db_connect.php';
 ?>
 <!DOCTYPE html>

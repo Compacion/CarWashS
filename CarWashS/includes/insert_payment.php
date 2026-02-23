@@ -1,4 +1,10 @@
 <?php
+session_start();
+if (!isset($_SESSION['username'])) {
+    header('Location: login.php');
+    exit;
+}
+
 include('db_connect.php');
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: client.php'); exit; }
 $booking_id = intval($_POST['booking_id'] ?? 0);
